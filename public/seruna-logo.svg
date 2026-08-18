@@ -1,0 +1,19 @@
+<svg width="220" height="60" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Elegant Floral Vine S Logo Mark -->
+  <g transform="translate(4, 4)">
+    <!-- Vine & Leaves around S -->
+    <path d="M12 45 C4 40, 2 30, 4 22 C6 14, 14 6, 24 6 C32 6, 38 12, 36 20 C34 26, 24 30, 16 34 C8 38, 6 44, 14 50 C22 56, 36 50, 42 42" stroke="#2E8B57" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Leaves -->
+    <path d="M8 20 C3 16, 2 10, 8 10 C14 10, 12 17, 8 20 Z" fill="#2E8B57"/>
+    <path d="M18 10 C15 5, 20 2, 24 5 C28 8, 23 13, 18 10 Z" fill="#2E8B57"/>
+    <path d="M6 34 C1 32, 0 26, 5 25 C10 24, 9 30, 6 34 Z" fill="#2E8B57"/>
+    <path d="M34 46 C38 50, 44 48, 43 42 C42 36, 36 40, 34 46 Z" fill="#2E8B57"/>
+    
+    <!-- Stylized Letter S -->
+    <text x="24" y="38" font-family="'Plus Jakarta Sans', Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#2E8B57" text-anchor="middle">S</text>
+  </g>
+
+  <!-- Typography: Seruna & WEDDING PLAN -->
+  <text x="56" y="33" font-family="'Plus Jakarta Sans', Georgia, serif" font-size="25" font-weight="700" fill="#2E8B57" letter-spacing="-0.5">Seruna</text>
+  <text x="57" y="47" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#64748B" letter-spacing="2.8">WEDDING PLAN</text>
+</svg>
