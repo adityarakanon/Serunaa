@@ -112,6 +112,7 @@ export async function exportAllToExcel(userId = 'default') {
 
       return {
         'NO': idx + 1,
+        'PENGANTIN': s.pihak === 'PRIA' ? 'Pengantin Pria' : 'Pengantin Cewe',
         'KATEGORI': s.kategori,
         'ITEM': s.item,
         'STATUS': s.status || 'BELUM',
@@ -125,8 +126,9 @@ export async function exportAllToExcel(userId = 'default') {
 
     seserahanData.push({
       'NO': '',
+      'PENGANTIN': '',
       'KATEGORI': '',
-      'ITEM': 'TOTAL',
+      'ITEM': 'TOTAL GABUNGAN',
       'STATUS': '',
       'BUDGET (RP)': totalBudgetSeserahan,
       'AKTUAL (RP)': totalAktualSeserahan,
@@ -139,13 +141,14 @@ export async function exportAllToExcel(userId = 'default') {
     wsSeserahan['!cols'] = [
       { wch: 6 },
       { wch: 18 },
+      { wch: 18 },
       { wch: 30 },
       { wch: 12 },
       { wch: 18 },
       { wch: 18 },
       { wch: 18 },
-      { wch: 25 },
-      { wch: 40 }
+      { wch: 20 },
+      { wch: 30 }
     ];
     XLSX.utils.book_append_sheet(wb, wsSeserahan, 'LIST SESERAHAN');
 

@@ -15,11 +15,19 @@ export const normalizeSeserahanCategory = (cat) => {
   return clean;
 };
 
+export const normalizeSeserahanPihak = (pihak) => {
+  if (!pihak) return 'WANITA';
+  const clean = String(pihak).trim().toUpperCase();
+  if (clean === 'PRIA' || clean === 'COWOK' || clean === 'COWO' || clean === 'CPP') return 'PRIA';
+  return 'WANITA';
+};
+
 const normalizeItem = (item) => {
   if (!item) return item;
   return {
     ...item,
-    kategori: normalizeSeserahanCategory(item.kategori)
+    kategori: normalizeSeserahanCategory(item.kategori),
+    pihak: normalizeSeserahanPihak(item.pihak)
   };
 };
 
@@ -74,6 +82,7 @@ export const seserahanService = {
         if (!error && data && data.length > 0) {
           const formatted = data.map(item => normalizeItem({
             id: item.id,
+            pihak: normalizeSeserahanPihak(item.pihak),
             kategori: normalizeSeserahanCategory(item.kategori),
             item: item.item,
             brand: item.brand || '',
@@ -89,6 +98,7 @@ export const seserahanService = {
         if (!error && isFullSampleUser(userId) && (!data || data.length === 0)) {
           const seedPayload = SAMPLE_SESERAHAN.map(item => ({
             user_id: userId,
+            pihak: normalizeSeserahanPihak(item.pihak),
             kategori: item.kategori,
             item: item.item,
             brand: item.brand || '',
@@ -104,8 +114,9 @@ export const seserahanService = {
             .select();
 
           if (seededData && seededData.length > 0) {
-            const formattedSeeded = seededData.map(item => ({
+            const formattedSeeded = seededData.map(item => normalizeItem({
               id: item.id,
+              pihak: item.pihak,
               kategori: item.kategori,
               item: item.item,
               brand: item.brand || '',
@@ -129,6 +140,7 @@ export const seserahanService = {
     const isSpecialPhase = userId.includes('_lamaran') || userId.includes('_after_wedding');
     const normalizedData = {
       ...itemData,
+      pihak: normalizeSeserahanPihak(itemData.pihak),
       kategori: normalizeSeserahanCategory(itemData.kategori)
     };
 
@@ -138,6 +150,7 @@ export const seserahanService = {
           .from('seserahan')
           .insert([{
             user_id: userId,
+            pihak: normalizedData.pihak,
             kategori: normalizedData.kategori,
             item: normalizedData.item,
             brand: normalizedData.brand || '',
@@ -175,6 +188,7 @@ export const seserahanService = {
     const isSpecialPhase = userId.includes('_lamaran') || userId.includes('_after_wedding');
     const normalizedData = {
       ...itemData,
+      pihak: normalizeSeserahanPihak(itemData.pihak),
       kategori: normalizeSeserahanCategory(itemData.kategori)
     };
 
@@ -183,6 +197,7 @@ export const seserahanService = {
         await supabase
           .from('seserahan')
           .update({
+            pihak: normalizedData.pihak,
             item: normalizedData.item,
             kategori: normalizedData.kategori,
             brand: normalizedData.brand || '',
@@ -232,6 +247,29 @@ export const seserahanService = {
     
     const completedCount = safeItems.filter(i => i.status === 'SUDAH').length;
     const selisih = totalBudget - totalAktual;
+
+    // Hitung per pihak (WANITA vs PRIA)
+    const calcSubTotal = (pihakKey) => {
+      const subset = safeItems.filter(i => (i.pihak || 'WANITA') === pihakKey);
+      const subTotalItems = subset.length;
+      const subTotalBudget = subset.reduce((sum, item) => sum + (parseFloat(item.budget) || 0), 0);
+      const subTotalAktual = subset.reduce((sum, item) => sum + (parseFloat(item.aktual) || 0), 0);
+      const subCompletedCount = subset.filter(i => i.status === 'SUDAH').length;
+      const subSelisih = subTotalBudget - subTotalAktual;
+      return {
+        totalItems: subTotalItems,
+        totalBudget: subTotalBudget,
+        totalAktual: subTotalAktual,
+        selisih: subSelisih,
+        completedCount: subCompletedCount,
+        progress: subTotalItems > 0 ? Math.round((subCompletedCount / subTotalItems) * 100) : 0
+      };
+    };
+
+    const byPihak = {
+      WANITA: calcSubTotal('WANITA'),
+      PRIA: calcSubTotal('PRIA')
+    };
     
     return {
       totalItems,
@@ -239,7 +277,8 @@ export const seserahanService = {
       totalAktual,
       selisih,
       completedCount,
-      progress: totalItems > 0 ? Math.round((completedCount / totalItems) * 100) : 0
+      progress: totalItems > 0 ? Math.round((completedCount / totalItems) * 100) : 0,
+      byPihak
     };
   }
 };

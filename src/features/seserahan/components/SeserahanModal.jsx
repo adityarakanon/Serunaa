@@ -17,6 +17,7 @@ export default function SeserahanModal({ item, onSave, onClose }) {
   };
 
   const [formData, setFormData] = useState({
+    pihak: 'WANITA',
     kategori: 'ALAT SHOLAT',
     item: '',
     status: 'BELUM',
@@ -30,6 +31,7 @@ export default function SeserahanModal({ item, onSave, onClose }) {
     if (item) {
       setFormData({
         ...item,
+        pihak: item.pihak || 'WANITA',
         budget: formatInputCurrency(item.budget),
         aktual: formatInputCurrency(item.aktual),
       });
@@ -49,6 +51,7 @@ export default function SeserahanModal({ item, onSave, onClose }) {
     e.preventDefault();
     onSave({
       ...formData,
+      pihak: formData.pihak || 'WANITA',
       budget: parseInputCurrency(formData.budget),
       aktual: parseInputCurrency(formData.aktual),
     });
@@ -83,6 +86,50 @@ export default function SeserahanModal({ item, onSave, onClose }) {
 
         {/* Scrollable Form Body */}
         <form id="seserahanForm" onSubmit={handleSubmit} className="flex-1 overflow-y-auto w-full p-4 sm:p-6 space-y-4 pb-28 sm:pb-8 custom-scrollbar">
+          {/* Seserahan Untuk (Pria / Cewe Only - No Bersama) */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Seserahan Untuk *
+            </label>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setFormData(prev => ({ ...prev, pihak: 'WANITA' }))}
+                className={`p-3 rounded-2xl border flex items-center space-x-2.5 transition-all text-left ${
+                  formData.pihak === 'WANITA'
+                    ? 'bg-rose-50/90 border-rose-300 text-rose-800 ring-2 ring-rose-400/40 shadow-xs'
+                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                <div className="w-8 h-8 rounded-xl overflow-hidden bg-white shadow-xs border border-rose-100 flex items-center justify-center shrink-0">
+                  <img src="/icons/cewe_3d.png" alt="Pengantin Cewe" className="w-full h-full object-cover scale-110" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold truncate">Pengantin Cewe</p>
+                  <p className="text-[10px] text-slate-400 font-medium truncate">Seserahan CPW</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setFormData(prev => ({ ...prev, pihak: 'PRIA' }))}
+                className={`p-3 rounded-2xl border flex items-center space-x-2.5 transition-all text-left ${
+                  formData.pihak === 'PRIA'
+                    ? 'bg-blue-50/90 border-blue-300 text-blue-800 ring-2 ring-blue-400/40 shadow-xs'
+                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                <div className="w-8 h-8 rounded-xl overflow-hidden bg-white shadow-xs border border-blue-100 flex items-center justify-center shrink-0">
+                  <img src="/icons/pria_3d.png" alt="Pengantin Pria" className="w-full h-full object-cover scale-110" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold truncate">Pengantin Pria</p>
+                  <p className="text-[10px] text-slate-400 font-medium truncate">Seserahan CPP</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Kategori

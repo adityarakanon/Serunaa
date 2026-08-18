@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS public.vendors (
 CREATE TABLE IF NOT EXISTS public.seserahan (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id TEXT NOT NULL DEFAULT 'default',
+    pihak VARCHAR(50) DEFAULT 'WANITA',
     kategori VARCHAR(100) NOT NULL,
     item VARCHAR(255) NOT NULL,
     brand VARCHAR(100),
@@ -328,3 +329,6 @@ VALUES
 ('H-1 Bulan', 'Jaga kesehatan & istirahat cukup', false),
 ('H-1 Bulan', 'Mulai persiapan koper honeymoon', false)
 ON CONFLICT DO NOTHING;
+
+-- Migration to ensure existing seserahan table has pihak column:
+ALTER TABLE IF EXISTS public.seserahan ADD COLUMN IF NOT EXISTS pihak VARCHAR(50) DEFAULT 'WANITA';
