@@ -4,13 +4,19 @@ const PrivacyContext = createContext();
 
 export function PrivacyProvider({ children }) {
   const [isHidden, setIsHidden] = useState(() => {
-    return localStorage.getItem('seruna_hide_financials') === 'true';
+    try {
+      return localStorage.getItem('seruna_hide_financials') === 'true';
+    } catch (e) {
+      return false;
+    }
   });
 
   const togglePrivacy = () => {
     setIsHidden((prev) => {
       const next = !prev;
-      localStorage.setItem('seruna_hide_financials', String(next));
+      try {
+        localStorage.setItem('seruna_hide_financials', String(next));
+      } catch (e) {}
       return next;
     });
   };

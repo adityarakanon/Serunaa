@@ -82,21 +82,21 @@ async function hashPassword(password) {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('seruna_user');
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem('seruna_user');
+      if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && (parsed.uid || parsed.id)) {
           const userUid = parsed.uid || parsed.id;
           if (!parsed.displayName || parsed.displayName.toLowerCase().includes('mariam') || parsed.email?.includes('mariam')) {
-            localStorage.setItem('seruna_user', JSON.stringify(DEFAULT_DEMO_USER));
+            try { localStorage.setItem('seruna_user', JSON.stringify(DEFAULT_DEMO_USER)); } catch (e) {}
             return DEFAULT_DEMO_USER;
           }
           return { ...parsed, uid: userUid, id: userUid };
         }
-      } catch (e) {
-        return null;
       }
+    } catch (e) {
+      return null;
     }
     return null;
   });
@@ -105,12 +105,16 @@ export function AuthProvider({ children }) {
   const [isRegistering, setIsRegistering] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      localStorage.setItem('seruna_user', JSON.stringify(user));
-    } else {
-      localStorage.removeItem('seruna_user');
-    }
-    window.dispatchEvent(new Event('userAuthChanged'));
+    try {
+      if (user) {
+        localStorage.setItem('seruna_user', JSON.stringify(user));
+      } else {
+        localStorage.removeItem('seruna_user');
+      }
+    } catch (e) {}
+    try {
+      window.dispatchEvent(new Event('userAuthChanged'));
+    } catch (e) {}
   }, [user]);
 
   // Listen to Supabase Auth state changes (Block auto-login during registration)

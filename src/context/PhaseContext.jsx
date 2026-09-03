@@ -97,7 +97,11 @@ export function getPhaseDateForCurrentSession(phaseId) {
 
 export function PhaseProvider({ children }) {
   const [activePhase, setActivePhase] = useState(() => {
-    return localStorage.getItem('seruna_active_phase') || PHASES.PERNIKAHAN;
+    try {
+      return localStorage.getItem('seruna_active_phase') || PHASES.PERNIKAHAN;
+    } catch (e) {
+      return PHASES.PERNIKAHAN;
+    }
   });
 
   const [phaseProgress, setPhaseProgress] = useState({
@@ -114,7 +118,9 @@ export function PhaseProvider({ children }) {
 
   const switchPhase = useCallback((phaseId, isUserAction = true) => {
     setActivePhase(phaseId);
-    localStorage.setItem('seruna_active_phase', phaseId);
+    try {
+      localStorage.setItem('seruna_active_phase', phaseId);
+    } catch (e) {}
     if (isUserAction) {
       window.dispatchEvent(new CustomEvent('phaseSwitchedByUser', { detail: { phaseId } }));
     }
